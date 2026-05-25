@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#285f74">
+    <title>Personal Finance Calculator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23285f74'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='36' font-family='Arial,sans-serif' font-weight='700' fill='white'%3E%24%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <a class="brand" href="#app-title" aria-label="Personal Finance Calculator home">
+          <span class="brand-mark" aria-hidden="true">$</span>
+          <span>FinanceCalc</span>
+        </a>
+        <div class="nav-actions">
+          <a href="#transactionForm">Add</a>
+          <a href="#table-title">History</a>
+          <label class="sr-only" for="currencySelect">Display currency</label>
+          <select class="currency-select" id="currencySelect" name="currencySelect" aria-label="Display currency">
+            <option value="USD">USD $</option>
+            <option value="INR">INR Rs</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+            <option value="JPY">JPY ¥</option>
+            <option value="CAD">CAD $</option>
+            <option value="AUD">AUD $</option>
+          </select>
+          <fieldset class="theme-picker" aria-label="Color mode">
+            <button class="theme-swatch ocean" type="button" data-theme-option="ocean" aria-label="Ocean mode" title="Ocean mode" aria-pressed="false"></button>
+            <button class="theme-swatch graphite" type="button" data-theme-option="graphite" aria-label="Graphite dark mode" title="Graphite dark mode" aria-pressed="false"></button>
+            <button class="theme-swatch sunrise" type="button" data-theme-option="sunrise" aria-label="Sunrise mode" title="Sunrise mode" aria-pressed="false"></button>
+            <button class="theme-swatch forest" type="button" data-theme-option="forest" aria-label="Forest mode" title="Forest mode" aria-pressed="false"></button>
+          </fieldset>
+        </div>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Local money tracker</p>
+          <h1 id="app-title">Personal Finance Calculator</h1>
+          <p class="intro">
+            Track income and expenses, organize transactions by category, and keep an instant view of your balance.
+          </p>
+        </div>
+        <div class="balance-panel" aria-live="polite">
+          <div>
+            <span>Current balance</span>
+            <strong id="balanceTotal">$0.00</strong>
+          </div>
+          <div class="balance-meta">
+            <span id="savingsRate">0% saved</span>
+            <span id="rateStatus">Fallback rates</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Finance summary">
+        <article class="summary-card income">
+          <span class="card-icon" aria-hidden="true">+</span>
+          <span>Total income</span>
+          <strong id="incomeTotal">$0.00</strong>
+        </article>
+        <article class="summary-card expense">
+          <span class="card-icon" aria-hidden="true">-</span>
+          <span>Total expenses</span>
+          <strong id="expenseTotal">$0.00</strong>
+        </article>
+        <article class="summary-card transactions">
+          <span class="card-icon" aria-hidden="true">#</span>
+          <span>Transactions</span>
+          <strong id="transactionCount">0</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Finance overview">
+        <article class="health-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow compact">Savings health</span>
+              <h2 id="healthTitle">No data yet</h2>
+            </div>
+            <strong id="healthScore">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="healthBar"></span>
+          </div>
+          <p id="healthMessage">Add income and expenses to see your savings rate.</p>
+        </article>
+        <article class="category-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow compact">Category mix</span>
+              <h2>Expense breakdown</h2>
+            </div>
+          </div>
+          <div class="category-list" id="categoryBreakdown"></div>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form id="transactionForm" class="transaction-form">
+          <input type="hidden" id="transactionId">
+          <div class="form-header">
+            <h2 id="formTitle">Add transaction</h2>
+            <button class="ghost-button hidden" id="cancelEdit" type="button">Cancel edit</button>
+          </div>
+
+          <label for="description">Description</label>
+          <input id="description" name="description" type="text" placeholder="Scholarship, groceries, rent" required>
+
+          <div class="form-row">
+            <div>
+              <label for="amount">Amount</label>
+              <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+            <div>
+              <label for="transactionCurrency">Currency</label>
+              <select id="transactionCurrency" name="transactionCurrency" required>
+                <option value="USD">USD $</option>
+                <option value="INR">INR Rs</option>
+                <option value="EUR">EUR €</option>
+                <option value="GBP">GBP £</option>
+                <option value="JPY">JPY ¥</option>
+                <option value="CAD">CAD $</option>
+                <option value="AUD">AUD $</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="type">Type</label>
+              <select id="type" name="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div>
+              <label for="category">Category</label>
+              <select id="category" name="category" required></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="full-span">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+          </div>
+
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Optional details, payment method, receipt note"></textarea>
+
+          <button class="primary-button" id="submitButton" type="submit">Add transaction</button>
+        </form>
+
+        <section class="table-section" aria-labelledby="table-title">
+          <div class="table-header">
+            <div>
+              <h2 id="table-title">Transactions</h2>
+              <p id="storageStatus">Saved in this browser</p>
+            </div>
+            <div class="table-actions">
+              <button class="ghost-button" id="exportCsv" type="button">Export CSV</button>
+              <button class="ghost-button" id="clearAll" type="button">Clear all</button>
+            </div>
+          </div>
+
+          <div class="filters" aria-label="Transaction filters">
+            <label class="sr-only" for="searchInput">Search transactions</label>
+            <input id="searchInput" type="search" placeholder="Search description, category, or notes">
+            <label class="sr-only" for="typeFilter">Filter by type</label>
+            <select id="typeFilter" aria-label="Filter by type">
+              <option value="all">All types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <label class="sr-only" for="monthFilter">Filter by month</label>
+            <input id="monthFilter" type="month" aria-label="Filter by month">
+            <button class="ghost-button" id="clearFilters" type="button">Reset</button>
+          </div>
+
+          <div class="insights-grid" aria-label="Transaction insights">
+            <article>
+              <span>Filtered net</span>
+              <strong id="filteredNet">$0.00</strong>
+            </article>
+            <article>
+              <span>Largest expense</span>
+              <strong id="largestExpense">$0.00</strong>
+            </article>
+            <article>
+              <span>Top category</span>
+              <strong id="topCategory">None</strong>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th class="amount-column">Amount</th>
+                  <th>Notes</th>
+                  <th class="actions-column">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="transactionTable"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState">
+              <strong>No transactions yet</strong>
+              <span>Add your first income or expense to start tracking your money.</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
